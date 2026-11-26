@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" rx="16" fill="#1B2D45"/>
+  <rect x="24" y="24" width="752" height="402" rx="12" fill="#FAF6F1" fill-opacity="0.05" stroke="#6B8CAE" stroke-opacity="0.35" stroke-dasharray="8 6"/>
+  <!-- ERD diagram blocks -->
+  <rect x="96" y="88" width="180" height="120" rx="10" fill="#243854" stroke="#E8864A" stroke-opacity="0.7"/>
+  <rect x="96" y="88" width="180" height="32" rx="10" fill="#E8864A" fill-opacity="0.85"/>
+  <text x="186" y="109" text-anchor="middle" fill="#FAF6F1" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Employees</text>
+  <rect x="114" y="136" width="110" height="10" rx="4" fill="#FAF6F1" fill-opacity="0.5"/>
+  <rect x="114" y="158" width="130" height="10" rx="4" fill="#6B8CAE" fill-opacity="0.5"/>
+  <rect x="114" y="180" width="90" height="10" rx="4" fill="#6B8CAE" fill-opacity="0.5"/>
+  <path d="M276 148 H350" stroke="#E8864A" stroke-width="2"/>
+  <rect x="350" y="88" width="190" height="120" rx="10" fill="#243854" stroke="#6B8CAE" stroke-opacity="0.7"/>
+  <rect x="350" y="88" width="190" height="32" rx="10" fill="#6B8CAE" fill-opacity="0.6"/>
+  <text x="445" y="109" text-anchor="middle" fill="#FAF6F1" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Overtime_Logs</text>
+  <rect x="368" y="136" width="130" height="10" rx="4" fill="#FAF6F1" fill-opacity="0.5"/>
+  <rect x="368" y="158" width="150" height="10" rx="4" fill="#6B8CAE" fill-opacity="0.5"/>
+  <rect x="368" y="180" width="110" height="10" rx="4" fill="#6B8CAE" fill-opacity="0.5"/>
+  <path d="M540 148 H608" stroke="#E8864A" stroke-width="2"/>
+  <rect x="524" y="232" width="180" height="110" rx="10" fill="#243854" stroke="#E8864A" stroke-opacity="0.7"/>
+  <rect x="524" y="232" width="180" height="32" rx="10" fill="#E8864A" fill-opacity="0.85"/>
+  <text x="614" y="253" text-anchor="middle" fill="#FAF6F1" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Salary_Payroll</text>
+  <rect x="542" y="280" width="120" height="10" rx="4" fill="#FAF6F1" fill-opacity="0.5"/>
+  <rect x="542" y="302" width="140" height="10" rx="4" fill="#6B8CAE" fill-opacity="0.5"/>
+  <!-- Label -->
+  <text x="400" y="394" text-anchor="middle" fill="#FAF6F1" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Overtime &amp; Salary DB — Preview Placeholder</text>
+  <text x="400" y="416" text-anchor="middle" fill="#6B8CAE" font-family="system-ui, sans-serif" font-size="13">Replace with screenshot: public/images/projects/overtime-salary-sql.png</text>
+</svg>

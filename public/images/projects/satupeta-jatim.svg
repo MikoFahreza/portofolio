@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" rx="16" fill="#1B2D45"/>
+  <rect x="24" y="24" width="752" height="402" rx="12" fill="#FAF6F1" fill-opacity="0.05" stroke="#6B8CAE" stroke-opacity="0.35" stroke-dasharray="8 6"/>
+  <!-- Map grid + spatial layers -->
+  <rect x="90" y="72" width="360" height="270" rx="12" fill="#243854" stroke="#6B8CAE" stroke-opacity="0.45"/>
+  <path d="M120 260 Q190 150 280 210 T410 140" stroke="#E8864A" stroke-width="3" fill="none"/>
+  <path d="M130 140 Q230 180 300 120 T420 240" stroke="#6B8CAE" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>
+  <circle cx="195" cy="182" r="9" fill="#E8864A"/>
+  <circle cx="315" cy="195" r="9" fill="#E8864A" fill-opacity="0.7"/>
+  <!-- Pipeline cards -->
+  <rect x="480" y="84" width="230" height="68" rx="10" fill="#243854" stroke="#6B8CAE" stroke-opacity="0.45"/>
+  <text x="595" y="114" text-anchor="middle" fill="#FAF6F1" font-family="system-ui, sans-serif" font-size="13" font-weight="700">PostGIS Cleansing</text>
+  <text x="595" y="134" text-anchor="middle" fill="#6B8CAE" font-family="system-ui, sans-serif" font-size="11">Stored Procedures &amp; FastAPI</text>
+  <rect x="480" y="172" width="230" height="68" rx="10" fill="#243854" stroke="#E8864A" stroke-opacity="0.6"/>
+  <text x="595" y="202" text-anchor="middle" fill="#E8864A" font-family="system-ui, sans-serif" font-size="13" font-weight="700">GeoServer REST API</text>
+  <text x="595" y="222" text-anchor="middle" fill="#FAF6F1" font-family="system-ui, sans-serif" font-size="11">Automated Layer Publishing</text>
+  <rect x="480" y="260" width="230" height="68" rx="10" fill="#243854" stroke="#6B8CAE" stroke-opacity="0.45"/>
+  <text x="595" y="290" text-anchor="middle" fill="#FAF6F1" font-family="system-ui, sans-serif" font-size="13" font-weight="700">n8n RAG + GeoNetwork</text>
+  <text x="595" y="310" text-anchor="middle" fill="#6B8CAE" font-family="system-ui, sans-serif" font-size="11">AI Metadata Cataloging</text>
+  <!-- Label -->
+  <text x="400" y="394" text-anchor="middle" fill="#FAF6F1" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Satu Peta Jawa Timur — Preview Placeholder</text>
+  <text x="400" y="416" text-anchor="middle" fill="#6B8CAE" font-family="system-ui, sans-serif" font-size="13">Replace with screenshot: public/images/projects/satupeta-jatim.png</text>
+</svg>
