@@ -3,6 +3,7 @@ import PawPrint from '../icons/PawPrint'
 import PawDivider from '../icons/PawDivider'
 import MediaPreview from '../ui/MediaPreview'
 import ImageLightbox from '../ui/ImageLightbox'
+import SectionDecor from '../ui/SectionDecor'
 import { useLanguage } from '../../hooks/useLanguage'
 import useFadeIn from '../../hooks/useFadeIn'
 
@@ -20,14 +21,7 @@ export default function Projects() {
     <>
       <PawDivider />
       <section id="projects" className="relative py-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        {/* Background decoration */}
-        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-          <div className="absolute top-16 right-[5%] w-48 h-48 rounded-full bg-accent/8 blur-3xl float-slow" />
-          <div className="absolute bottom-16 left-[3%] w-44 h-44 rounded-full bg-slate-blue/8 blur-3xl float-medium" style={{ animationDelay: '3s' }} />
-          <div className="absolute top-1/2 left-1/2 w-32 h-32 rounded-full bg-accent/5 blur-2xl float-fast" style={{ animationDelay: '1s' }} />
-          <PawPrint size={30} className="absolute top-24 left-[12%] text-accent opacity-10 rotate-[20deg] float-slow" style={{ animationDelay: '2s' }} />
-          <PawPrint size={22} className="absolute bottom-24 right-[18%] text-slate-blue opacity-8 rotate-[-30deg] float-medium" />
-        </div>
+        <SectionDecor variant="projects" />
 
         <div className="max-w-6xl mx-auto relative">
           <div ref={ref} className="fade-in-section">

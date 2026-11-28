@@ -1,5 +1,6 @@
 import PawPrint from '../icons/PawPrint'
 import PawDivider from '../icons/PawDivider'
+import SectionDecor from '../ui/SectionDecor'
 import { useLanguage } from '../../hooks/useLanguage'
 import useFadeIn from '../../hooks/useFadeIn'
 
@@ -16,13 +17,7 @@ export default function About() {
     <>
       <PawDivider />
       <section id="about" className="relative py-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        {/* Background decoration */}
-        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-          <div className="absolute top-8 right-[10%] w-32 h-32 rounded-full bg-accent/8 blur-2xl float-slow" />
-          <div className="absolute bottom-8 left-[8%] w-24 h-24 rounded-full bg-slate-blue/6 blur-2xl float-medium" style={{ animationDelay: '2s' }} />
-          <PawPrint size={22} className="absolute top-12 right-[20%] text-accent opacity-10 rotate-[20deg] float-medium" />
-          <PawPrint size={18} className="absolute bottom-16 left-[15%] text-slate-blue opacity-8 rotate-[-15deg] float-slow" style={{ animationDelay: '3s' }} />
-        </div>
+        <SectionDecor variant="about" />
 
         <div className="max-w-4xl mx-auto relative">
           <div ref={ref} className="fade-in-section">

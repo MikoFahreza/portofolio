@@ -2,6 +2,7 @@ import { useState } from 'react'
 import PawPrint from '../icons/PawPrint'
 import SocialIcon from '../icons/SocialIcon'
 import PawDivider from '../icons/PawDivider'
+import SectionDecor from '../ui/SectionDecor'
 import { useLanguage } from '../../hooks/useLanguage'
 import useFadeIn from '../../hooks/useFadeIn'
 
@@ -49,13 +50,7 @@ export default function Contact() {
     <>
       <PawDivider />
       <section id="contact" className="relative py-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        {/* Background decoration */}
-        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-          <div className="absolute top-10 left-[8%] w-36 h-36 rounded-full bg-accent/8 blur-2xl float-slow" />
-          <div className="absolute bottom-10 right-[10%] w-28 h-28 rounded-full bg-slate-blue/6 blur-2xl float-medium" style={{ animationDelay: '2s' }} />
-          <PawPrint size={20} className="absolute top-20 right-[25%] text-accent opacity-10 rotate-[30deg] float-medium" />
-          <PawPrint size={16} className="absolute bottom-20 left-[30%] text-slate-blue opacity-8 rotate-[-20deg] float-fast" style={{ animationDelay: '1s' }} />
-        </div>
+        <SectionDecor variant="contact" />
 
         <div className="max-w-2xl mx-auto relative">
           <div ref={ref} className="fade-in-section">

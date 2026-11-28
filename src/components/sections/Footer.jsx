@@ -10,7 +10,7 @@ export default function Footer() {
   const { footer } = content
 
   return (
-    <footer className="relative pt-12 pb-8 text-center overflow-hidden bg-navy dark:bg-dark-surface text-cream">
+    <footer className="relative z-10 pt-12 pb-8 text-center overflow-hidden bg-navy dark:bg-dark-surface text-cream">
       {/* Decorative top paw prints */}
       <div className="flex justify-center gap-4 mb-6" aria-hidden="true">
         {Array.from({ length: 7 }).map((_, i) => (

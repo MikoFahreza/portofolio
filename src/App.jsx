@@ -9,13 +9,14 @@ import Experience from './components/sections/Experience'
 import Contact from './components/sections/Contact'
 import Footer from './components/sections/Footer'
 import ResumeModal from './components/ui/ResumeModal'
+import AmbientBackground from './components/ui/AmbientBackground'
 import { LanguageProvider } from './context/LanguageContext'
 import useDarkMode from './hooks/useDarkMode'
 import usePawCursor from './hooks/usePawCursor'
 
 /**
- * App — Root component that assembles all sections, theme, language provider,
- * paw cursor, and the CV modal window.
+ * App — Root component that assembles the ambient backdrop, all sections,
+ * theme, language provider, paw cursor, and the CV modal window.
  */
 export default function App() {
   const { isDark, toggle } = useDarkMode()
@@ -24,9 +25,10 @@ export default function App() {
 
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-cream dark:bg-dark-bg transition-colors duration-300">
+      <div className="relative min-h-screen bg-cream dark:bg-dark-bg transition-colors duration-300">
+        <AmbientBackground />
         <Navbar isDark={isDark} onToggle={toggle} onOpenCv={() => setCvOpen(true)} />
-        <main>
+        <main className="relative z-10">
           <Hero onOpenCv={() => setCvOpen(true)} />
           <About />
           <Skills />

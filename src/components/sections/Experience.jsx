@@ -3,6 +3,7 @@ import PawPrint from '../icons/PawPrint'
 import PawDivider from '../icons/PawDivider'
 import MediaPreview from '../ui/MediaPreview'
 import ImageLightbox from '../ui/ImageLightbox'
+import SectionDecor from '../ui/SectionDecor'
 import { useLanguage } from '../../hooks/useLanguage'
 import useFadeIn from '../../hooks/useFadeIn'
 
@@ -20,12 +21,7 @@ export default function Experience() {
     <>
       <PawDivider />
       <section id="experience" className="relative py-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        {/* Background decoration */}
-        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-          <div className="absolute top-10 right-[12%] w-28 h-28 rounded-full bg-accent/6 blur-2xl float-medium" />
-          <div className="absolute bottom-10 left-[10%] w-32 h-32 rounded-full bg-slate-blue/8 blur-2xl float-slow" style={{ animationDelay: '2s' }} />
-          <PawPrint size={20} className="absolute top-16 left-[75%] text-accent opacity-8 rotate-[15deg] float-fast" />
-        </div>
+        <SectionDecor variant="experience" />
 
         <div className="max-w-4xl mx-auto relative">
           <div ref={ref} className="fade-in-section">

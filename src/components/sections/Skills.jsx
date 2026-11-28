@@ -1,6 +1,7 @@
 import PawPrint from '../icons/PawPrint'
 import PawDivider from '../icons/PawDivider'
 import TechIcon from '../icons/TechIcon'
+import SectionDecor from '../ui/SectionDecor'
 import { useLanguage } from '../../hooks/useLanguage'
 import useFadeIn from '../../hooks/useFadeIn'
 
@@ -17,13 +18,7 @@ export default function Skills() {
     <>
       <PawDivider />
       <section id="skills" className="relative py-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        {/* Background decoration */}
-        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-          <div className="absolute top-12 left-[5%] w-40 h-40 rounded-full bg-slate-blue/6 blur-2xl float-slow" />
-          <div className="absolute bottom-12 right-[8%] w-36 h-36 rounded-full bg-accent/8 blur-2xl float-medium" style={{ animationDelay: '2s' }} />
-          <PawPrint size={24} className="absolute top-20 left-[80%] text-accent opacity-8 rotate-[-25deg] float-fast" />
-          <PawPrint size={16} className="absolute bottom-20 right-[70%] text-slate-blue opacity-6 rotate-[35deg] float-medium" style={{ animationDelay: '1s' }} />
-        </div>
+        <SectionDecor variant="skills" />
 
         <div className="max-w-5xl mx-auto relative">
           <div ref={ref} className="fade-in-section">

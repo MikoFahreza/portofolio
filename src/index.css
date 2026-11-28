@@ -107,6 +107,17 @@ section[id] {
 .float-fast   { animation: float-fast   4s ease-in-out infinite; }
 
 /* ============================================================
+   GLOBAL SUBTLE DOT GRID PATTERN
+   ============================================================ */
+.bg-dot-pattern {
+  background-image: radial-gradient(rgba(27, 45, 69, 0.065) 1.25px, transparent 1.25px);
+  background-size: 28px 28px;
+}
+.dark .bg-dot-pattern {
+  background-image: radial-gradient(rgba(250, 246, 241, 0.055) 1.25px, transparent 1.25px);
+}
+
+/* ============================================================
    CAT BUTTON — ears via pseudo-elements
    ============================================================ */
 .cat-btn {
