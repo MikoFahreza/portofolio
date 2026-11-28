@@ -4,10 +4,10 @@ import { useLanguage } from '../../hooks/useLanguage'
 import useFadeIn from '../../hooks/useFadeIn'
 
 /**
- * Hero — Full-width hero with name, profession, location badge, tagline, CTAs (including View CV),
+ * Hero — Full-width hero with name, profession, location badge, tagline, CTAs (including My CV modal),
  * and richly decorated background with floating shapes & cat elements.
  */
-export default function Hero() {
+export default function Hero({ onOpenCv }) {
   const { content } = useLanguage()
   const { hero } = content
   const ref = useFadeIn()
@@ -80,12 +80,13 @@ export default function Hero() {
             {hero.ctaText}
           </a>
           {hero.cvCtaText && (
-            <a
-              href={hero.cvCtaHref}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl border-2 border-accent/40 bg-accent/10 font-heading font-semibold text-accent-dark dark:text-accent hover:bg-accent hover:text-white transition-colors no-underline"
+            <button
+              type="button"
+              onClick={onOpenCv}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl border-2 border-accent/40 bg-accent/10 font-heading font-semibold text-accent-dark dark:text-accent hover:bg-accent hover:text-white transition-colors cursor-pointer"
             >
               {hero.cvCtaText}
-            </a>
+            </button>
           )}
           {hero.secondaryCtaText && (
             <a

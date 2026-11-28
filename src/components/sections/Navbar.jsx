@@ -6,9 +6,9 @@ import { useLanguage } from '../../hooks/useLanguage'
 
 /**
  * Navbar — Sticky navigation with cat logo, smooth-scroll links,
- * EN/ID language switcher, mobile hamburger, and dark mode toggle.
+ * My CV modal trigger, EN/ID language switcher, mobile hamburger, and dark mode toggle.
  */
-export default function Navbar({ isDark, onToggle }) {
+export default function Navbar({ isDark, onToggle, onOpenCv }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const { lang, setLang, content } = useLanguage()
   const { nav, ui } = content
@@ -27,15 +27,26 @@ export default function Navbar({ isDark, onToggle }) {
 
           {/* Desktop links */}
           <div className="hidden lg:flex items-center gap-5">
-            {nav.links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm text-navy-light dark:text-muted font-medium hover:text-accent dark:hover:text-accent transition-colors no-underline"
-              >
-                {link.label}
-              </a>
-            ))}
+            {nav.links.map((link) =>
+              link.action === 'cv' ? (
+                <button
+                  key={link.label}
+                  type="button"
+                  onClick={onOpenCv}
+                  className="text-sm text-navy-light dark:text-muted font-medium hover:text-accent dark:hover:text-accent transition-colors bg-transparent border-0 p-0 cursor-pointer"
+                >
+                  {link.label}
+                </button>
+              ) : (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="text-sm text-navy-light dark:text-muted font-medium hover:text-accent dark:hover:text-accent transition-colors no-underline"
+                >
+                  {link.label}
+                </a>
+              )
+            )}
             <div className="flex items-center gap-2 pl-2 border-l border-accent/15 dark:border-dark-border">
               <LanguageToggle lang={lang} onSelect={setLang} label={ui.languageLabel} />
               <MoonCatToggle
@@ -76,16 +87,30 @@ export default function Navbar({ isDark, onToggle }) {
         {/* Mobile menu */}
         {menuOpen && (
           <div className="lg:hidden pb-4 border-t border-accent/10 dark:border-dark-border">
-            {nav.links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="block py-2 px-2 text-navy-light dark:text-muted font-medium hover:text-accent transition-colors no-underline"
-              >
-                {link.label}
-              </a>
-            ))}
+            {nav.links.map((link) =>
+              link.action === 'cv' ? (
+                <button
+                  key={link.label}
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false)
+                    onOpenCv()
+                  }}
+                  className="block w-full text-left py-2 px-2 text-navy-light dark:text-muted font-medium hover:text-accent transition-colors bg-transparent border-0 cursor-pointer"
+                >
+                  {link.label}
+                </button>
+              ) : (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="block py-2 px-2 text-navy-light dark:text-muted font-medium hover:text-accent transition-colors no-underline"
+                >
+                  {link.label}
+                </a>
+              )
+            )}
           </div>
         )}
       </div>
