@@ -1,11 +1,12 @@
 import CatTail from '../icons/CatTail'
 import PawPrint from '../icons/PawPrint'
-import content from '../../data/content'
+import { useLanguage } from '../../hooks/useLanguage'
 
 /**
- * Footer — Cat tail silhouette, paw prints, and "Meow, thanks for visiting".
+ * Footer — Cat tail silhouette, paw prints, and localized closing greeting.
  */
 export default function Footer() {
+  const { content } = useLanguage()
   const { footer } = content
 
   return (

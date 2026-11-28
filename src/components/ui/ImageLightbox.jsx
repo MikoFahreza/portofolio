@@ -4,7 +4,7 @@ import { useEffect } from 'react'
  * ImageLightbox — Accessible modal for inspecting enlarged project previews
  * or work/internship activity documentation photos.
  */
-export default function ImageLightbox({ item, onClose }) {
+export default function ImageLightbox({ item, onClose, closeLabel = 'Close preview' }) {
   useEffect(() => {
     if (!item) return
     const handleKeyDown = (e) => {
@@ -31,7 +31,7 @@ export default function ImageLightbox({ item, onClose }) {
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close preview"
+          aria-label={closeLabel}
           className="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-accent text-white font-bold shadow-lg flex items-center justify-center hover:bg-accent-dark transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cream"
         >
           ✕

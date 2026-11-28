@@ -2,7 +2,7 @@ import { useState } from 'react'
 import PawPrint from '../icons/PawPrint'
 import SocialIcon from '../icons/SocialIcon'
 import PawDivider from '../icons/PawDivider'
-import content from '../../data/content'
+import { useLanguage } from '../../hooks/useLanguage'
 import useFadeIn from '../../hooks/useFadeIn'
 
 /**
@@ -10,7 +10,8 @@ import useFadeIn from '../../hooks/useFadeIn'
  * Form action is read from VITE_FORM_ENDPOINT env variable.
  */
 export default function Contact() {
-  const { contact, socials } = content
+  const { content } = useLanguage()
+  const { contact, socials, ui } = content
   const ref = useFadeIn()
   const formEndpoint = import.meta.env.VITE_FORM_ENDPOINT || '#'
 
@@ -89,7 +90,7 @@ export default function Contact() {
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label htmlFor="name" className="sr-only">Name</label>
+                <label htmlFor="name" className="sr-only">{contact.formFields.namePlaceholder}</label>
                 <input
                   id="name"
                   name="name"
@@ -100,7 +101,7 @@ export default function Contact() {
                 />
               </div>
               <div>
-                <label htmlFor="email" className="sr-only">Email</label>
+                <label htmlFor="email" className="sr-only">{contact.formFields.emailPlaceholder}</label>
                 <input
                   id="email"
                   name="email"
@@ -111,7 +112,7 @@ export default function Contact() {
                 />
               </div>
               <div>
-                <label htmlFor="message" className="sr-only">Message</label>
+                <label htmlFor="message" className="sr-only">{contact.formFields.messagePlaceholder}</label>
                 <textarea
                   id="message"
                   name="message"
@@ -127,10 +128,10 @@ export default function Contact() {
                 className="cat-btn w-full justify-center text-base disabled:opacity-60"
               >
                 <PawPrint size={16} className="text-white" />
-                {status === 'sending' ? 'Sending...' : status === 'sent' ? 'Sent!' : contact.formFields.submitText}
+                {status === 'sending' ? ui.sending : status === 'sent' ? ui.sent : contact.formFields.submitText}
               </button>
               {status === 'error' && (
-                <p className="text-red-500 text-sm text-center">Something went wrong. Please try again.</p>
+                <p className="text-red-500 text-sm text-center">{ui.formError}</p>
               )}
             </form>
 

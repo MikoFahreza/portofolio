@@ -3,7 +3,7 @@ import PawPrint from '../icons/PawPrint'
 import PawDivider from '../icons/PawDivider'
 import MediaPreview from '../ui/MediaPreview'
 import ImageLightbox from '../ui/ImageLightbox'
-import content from '../../data/content'
+import { useLanguage } from '../../hooks/useLanguage'
 import useFadeIn from '../../hooks/useFadeIn'
 
 /**
@@ -11,7 +11,8 @@ import useFadeIn from '../../hooks/useFadeIn'
  * project preview image placeholders (16:9), live site URLs, and GitHub links.
  */
 export default function Projects() {
-  const { projects } = content
+  const { content } = useLanguage()
+  const { projects, ui } = content
   const ref = useFadeIn()
   const [lightboxItem, setLightboxItem] = useState(null)
 
@@ -64,7 +65,8 @@ export default function Projects() {
                       alt={project.imageAlt || `${project.title} preview`}
                       aspect="aspect-video"
                       isPlaceholder={project.isPlaceholder}
-                      placeholderLabel="Preview Placeholder"
+                      placeholderLabel={ui.previewPlaceholder}
+                      viewPhotoLabel={ui.viewPhoto}
                       onClick={() =>
                         setLightboxItem({
                           src: project.image,
@@ -110,7 +112,7 @@ export default function Projects() {
                             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-accent/15 text-accent-dark dark:text-accent hover:bg-accent hover:text-white text-xs font-heading font-semibold transition-colors no-underline"
                           >
                             <PawPrint size={11} />
-                            <span>Live Site</span>
+                            <span>{ui.liveSite}</span>
                             <span aria-hidden="true">↗</span>
                           </a>
                         )}
@@ -135,7 +137,11 @@ export default function Projects() {
         </div>
       </section>
 
-      <ImageLightbox item={lightboxItem} onClose={() => setLightboxItem(null)} />
+      <ImageLightbox
+        item={lightboxItem}
+        onClose={() => setLightboxItem(null)}
+        closeLabel={ui.closePreview}
+      />
     </>
   )
 }

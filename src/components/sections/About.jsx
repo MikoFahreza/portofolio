@@ -1,6 +1,6 @@
 import PawPrint from '../icons/PawPrint'
 import PawDivider from '../icons/PawDivider'
-import content from '../../data/content'
+import { useLanguage } from '../../hooks/useLanguage'
 import useFadeIn from '../../hooks/useFadeIn'
 
 /**
@@ -8,6 +8,7 @@ import useFadeIn from '../../hooks/useFadeIn'
  * plus Education & Credentials cards from the CV.
  */
 export default function About() {
+  const { content } = useLanguage()
   const { about } = content
   const ref = useFadeIn()
 
@@ -51,7 +52,7 @@ export default function About() {
               <div className="cat-card p-6 pt-8">
                 <h3 className="font-heading text-xl font-bold text-navy dark:text-cream mb-4 flex items-center gap-2">
                   <PawPrint size={16} className="text-accent" />
-                  Education
+                  {about.educationTitle}
                 </h3>
                 <div className="space-y-4">
                   {about.education.map((edu, i) => (
@@ -71,7 +72,7 @@ export default function About() {
               <div className="cat-card p-6 pt-8">
                 <h3 className="font-heading text-xl font-bold text-navy dark:text-cream mb-4 flex items-center gap-2">
                   <PawPrint size={16} className="text-accent" />
-                  Certifications & Programs
+                  {about.credentialsTitle}
                 </h3>
                 <div className="space-y-4">
                   {about.credentials.map((cred, i) => (

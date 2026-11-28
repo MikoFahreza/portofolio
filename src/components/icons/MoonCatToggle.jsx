@@ -1,12 +1,17 @@
 /**
  * MoonCatToggle — Dark mode toggle shaped like a moon with cat ears.
  */
-export default function MoonCatToggle({ isDark, onToggle }) {
+export default function MoonCatToggle({
+  isDark,
+  onToggle,
+  lightLabel = 'Switch to light mode',
+  darkLabel = 'Switch to dark mode',
+}) {
   return (
     <button
       onClick={onToggle}
-      className="relative p-2 rounded-full transition-colors hover:bg-accent/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      className="relative p-2 rounded-full transition-colors hover:bg-accent/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+      aria-label={isDark ? lightLabel : darkLabel}
     >
       <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
         {isDark ? (

@@ -1,7 +1,7 @@
 import PawPrint from '../icons/PawPrint'
 import PawDivider from '../icons/PawDivider'
 import TechIcon from '../icons/TechIcon'
-import content from '../../data/content'
+import { useLanguage } from '../../hooks/useLanguage'
 import useFadeIn from '../../hooks/useFadeIn'
 
 /**
@@ -9,6 +9,7 @@ import useFadeIn from '../../hooks/useFadeIn'
  * Each chip uses its authentic stack icon and reveals cat ears on hover.
  */
 export default function Skills() {
+  const { content } = useLanguage()
   const { skills } = content
   const ref = useFadeIn()
 

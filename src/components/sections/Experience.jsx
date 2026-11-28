@@ -3,7 +3,7 @@ import PawPrint from '../icons/PawPrint'
 import PawDivider from '../icons/PawDivider'
 import MediaPreview from '../ui/MediaPreview'
 import ImageLightbox from '../ui/ImageLightbox'
-import content from '../../data/content'
+import { useLanguage } from '../../hooks/useLanguage'
 import useFadeIn from '../../hooks/useFadeIn'
 
 /**
@@ -11,7 +11,8 @@ import useFadeIn from '../../hooks/useFadeIn'
  * and work/internship activity photo documentation placeholders.
  */
 export default function Experience() {
-  const { experience } = content
+  const { content } = useLanguage()
+  const { experience, ui } = content
   const ref = useFadeIn()
   const [lightboxItem, setLightboxItem] = useState(null)
 
@@ -93,7 +94,7 @@ export default function Experience() {
                         <div className="pt-4 border-t border-accent/15 dark:border-dark-border">
                           <p className="font-heading text-xs uppercase tracking-wider text-muted mb-3 flex items-center gap-1.5">
                             <PawPrint size={11} className="text-accent" />
-                            Activity Documentation
+                            {experience.galleryTitle}
                           </p>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             {item.gallery.map((photo, pIdx) => (
@@ -103,7 +104,8 @@ export default function Experience() {
                                   alt={photo.caption}
                                   aspect="aspect-[4/3]"
                                   isPlaceholder={photo.isPlaceholder}
-                                  placeholderLabel="Photo Placeholder"
+                                  placeholderLabel={ui.photoPlaceholder}
+                                  viewPhotoLabel={ui.viewPhoto}
                                   onClick={() => setLightboxItem(photo)}
                                 />
                                 <p className="text-xs text-muted text-center">
@@ -123,7 +125,11 @@ export default function Experience() {
         </div>
       </section>
 
-      <ImageLightbox item={lightboxItem} onClose={() => setLightboxItem(null)} />
+      <ImageLightbox
+        item={lightboxItem}
+        onClose={() => setLightboxItem(null)}
+        closeLabel={ui.closePreview}
+      />
     </>
   )
 }

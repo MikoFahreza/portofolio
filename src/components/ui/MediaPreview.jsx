@@ -12,6 +12,7 @@ export default function MediaPreview({
   aspect = 'aspect-video',
   isPlaceholder = false,
   placeholderLabel = 'Preview Placeholder',
+  viewPhotoLabel = 'View Photo',
   onClick,
   className = '',
 }) {
@@ -22,7 +23,7 @@ export default function MediaPreview({
     ? {
         type: 'button',
         onClick,
-        'aria-label': `Open preview: ${alt}`,
+        'aria-label': `${viewPhotoLabel}: ${alt}`,
       }
     : {}
 
@@ -63,7 +64,7 @@ export default function MediaPreview({
           bg-navy/0 group-hover/media:bg-navy/35 transition-colors pointer-events-none
         ">
           <span className="opacity-0 group-hover/media:opacity-100 transition-opacity px-3 py-1 rounded-full bg-cream/95 text-navy text-xs font-semibold shadow">
-            View Photo
+            {viewPhotoLabel}
           </span>
         </span>
       )}

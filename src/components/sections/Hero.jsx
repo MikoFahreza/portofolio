@@ -1,13 +1,14 @@
 import PawPrint from '../icons/PawPrint'
 import CatLogo from '../icons/CatLogo'
-import content from '../../data/content'
+import { useLanguage } from '../../hooks/useLanguage'
 import useFadeIn from '../../hooks/useFadeIn'
 
 /**
- * Hero — Full-width hero with name, profession, location badge, tagline, CTA,
+ * Hero — Full-width hero with name, profession, location badge, tagline, CTAs (including View CV),
  * and richly decorated background with floating shapes & cat elements.
  */
 export default function Hero() {
+  const { content } = useLanguage()
   const { hero } = content
   const ref = useFadeIn()
 
@@ -78,6 +79,14 @@ export default function Hero() {
             <PawPrint size={18} className="text-white" />
             {hero.ctaText}
           </a>
+          {hero.cvCtaText && (
+            <a
+              href={hero.cvCtaHref}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl border-2 border-accent/40 bg-accent/10 font-heading font-semibold text-accent-dark dark:text-accent hover:bg-accent hover:text-white transition-colors no-underline"
+            >
+              {hero.cvCtaText}
+            </a>
+          )}
           {hero.secondaryCtaText && (
             <a
               href={hero.secondaryCtaHref}
