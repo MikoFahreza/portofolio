@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import PawPrint from '../icons/PawPrint'
 import PawDivider from '../icons/PawDivider'
-import MediaPreview from '../ui/MediaPreview'
+import GallerySlider from '../ui/GallerySlider'
 import ImageLightbox from '../ui/ImageLightbox'
 import SectionDecor from '../ui/SectionDecor'
 import { useLanguage } from '../../hooks/useLanguage'
@@ -9,13 +9,13 @@ import useFadeIn from '../../hooks/useFadeIn'
 
 /**
  * Experience — Vertical timeline with paw-print dots, role highlights,
- * and work/internship activity photo documentation placeholders.
+ * and horizontal slideable work/internship photo documentation galleries.
  */
 export default function Experience() {
   const { content } = useLanguage()
   const { experience, ui } = content
   const ref = useFadeIn()
-  const [lightboxItem, setLightboxItem] = useState(null)
+  const [lightboxState, setLightboxState] = useState(null) // { items, index }
 
   return (
     <>
@@ -85,31 +85,23 @@ export default function Experience() {
                         </ul>
                       )}
 
-                      {/* Work / Internship Documentation Photos */}
+                      {/* Work / Internship Documentation Slider */}
                       {item.gallery?.length > 0 && (
                         <div className="pt-4 border-t border-accent/15 dark:border-dark-border">
                           <p className="font-heading text-xs uppercase tracking-wider text-muted mb-3 flex items-center gap-1.5">
                             <PawPrint size={11} className="text-accent" />
                             {experience.galleryTitle}
                           </p>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            {item.gallery.map((photo, pIdx) => (
-                              <div key={pIdx} className="space-y-1.5">
-                                <MediaPreview
-                                  src={photo.src}
-                                  alt={photo.caption}
-                                  aspect="aspect-[4/3]"
-                                  isPlaceholder={photo.isPlaceholder}
-                                  placeholderLabel={ui.photoPlaceholder}
-                                  viewPhotoLabel={ui.viewPhoto}
-                                  onClick={() => setLightboxItem(photo)}
-                                />
-                                <p className="text-xs text-muted text-center">
-                                  {photo.caption}
-                                </p>
-                              </div>
-                            ))}
-                          </div>
+                          <GallerySlider
+                            items={item.gallery}
+                            placeholderLabel={ui.photoPlaceholder}
+                            viewPhotoLabel={ui.viewPhoto}
+                            prevLabel={ui.prevPhoto}
+                            nextLabel={ui.nextPhoto}
+                            onSelectPhoto={(index) =>
+                              setLightboxState({ items: item.gallery, index })
+                            }
+                          />
                         </div>
                       )}
                     </div>
@@ -122,9 +114,15 @@ export default function Experience() {
       </section>
 
       <ImageLightbox
-        item={lightboxItem}
-        onClose={() => setLightboxItem(null)}
+        items={lightboxState?.items || []}
+        currentIndex={lightboxState?.index || 0}
+        onChangeIndex={(index) =>
+          setLightboxState((prev) => (prev ? { ...prev, index } : null))
+        }
+        onClose={() => setLightboxState(null)}
         closeLabel={ui.closePreview}
+        prevLabel={ui.prevPhoto}
+        nextLabel={ui.nextPhoto}
       />
     </>
   )

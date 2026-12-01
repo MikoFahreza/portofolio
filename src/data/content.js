@@ -104,6 +104,8 @@ const translations = {
     ui: {
       viewPhoto: 'View Photo',
       closePreview: 'Close preview',
+      prevPhoto: 'Previous photo',
+      nextPhoto: 'Next photo',
       previewPlaceholder: 'Preview Placeholder',
       photoPlaceholder: 'Photo Placeholder',
       liveSite: 'Live Site',
@@ -314,14 +316,29 @@ const translations = {
           ],
           gallery: [
             {
-              src: '/images/experiences/lab-ai-1.svg',
-              caption: 'AuditChain Gateway — Research & Hospital Pilot Documentation',
-              isPlaceholder: true,
+              src: '/images/experiences/lab-ai/lab-ai-1.jpeg',
+              caption: 'Research coordination & discussion with mentors at Applied Informatics Lab',
+              isPlaceholder: false,
             },
             {
-              src: '/images/experiences/lab-ai-2.svg',
-              caption: 'SatuPeta Jawa Timur — Collaboration & Pipeline Workshop',
-              isPlaceholder: true,
+              src: '/images/experiences/lab-ai/lab-ai-2.jpeg',
+              caption: 'Applied Informatics Lab research group & project showcase posters',
+              isPlaceholder: false,
+            },
+            {
+              src: '/images/experiences/lab-ai/lab-ai-3.jpeg',
+              caption: 'Lab AI Polinema research team & industry partner wall',
+              isPlaceholder: false,
+            },
+            {
+              src: '/images/experiences/lab-ai/lab-ai-4.jpeg',
+              caption: 'Satu Peta development & system integration testing session',
+              isPlaceholder: false,
+            },
+            {
+              src: '/images/experiences/lab-ai/lab-ai-5.jpeg',
+              caption: 'Geospatial QGIS & Satu Peta technical presentation session',
+              isPlaceholder: false,
             },
           ],
         },
@@ -432,6 +449,8 @@ const translations = {
     ui: {
       viewPhoto: 'Lihat Foto',
       closePreview: 'Tutup pratinjau',
+      prevPhoto: 'Foto sebelumnya',
+      nextPhoto: 'Foto berikutnya',
       previewPlaceholder: 'Placeholder Pratinjau',
       photoPlaceholder: 'Placeholder Foto',
       liveSite: 'Kunjungi Situs',
@@ -642,14 +661,29 @@ const translations = {
           ],
           gallery: [
             {
-              src: '/images/experiences/lab-ai-1.svg',
-              caption: 'AuditChain Gateway — Dokumentasi Riset & Pilot Rumah Sakit',
-              isPlaceholder: true,
+              src: '/images/experiences/lab-ai/lab-ai-1.jpeg',
+              caption: 'Diskusi riset & koordinasi bersama pembimbing di Lab Informatika Terapan',
+              isPlaceholder: false,
             },
             {
-              src: '/images/experiences/lab-ai-2.svg',
-              caption: 'SatuPeta Jawa Timur — Koordinasi & Workshop Pipeline',
-              isPlaceholder: true,
+              src: '/images/experiences/lab-ai/lab-ai-2.jpeg',
+              caption: 'Foto bersama tim riset & dosen pembimbing di depan Lab AI Polinema',
+              isPlaceholder: false,
+            },
+            {
+              src: '/images/experiences/lab-ai/lab-ai-3.jpeg',
+              caption: 'Tim peneliti Lab AI Polinema bersama mitra kolaborasi',
+              isPlaceholder: false,
+            },
+            {
+              src: '/images/experiences/lab-ai/lab-ai-4.jpeg',
+              caption: 'Sesi pengembangan & pengujian integrasi sistem Satu Peta',
+              isPlaceholder: false,
+            },
+            {
+              src: '/images/experiences/lab-ai/lab-ai-5.jpeg',
+              caption: 'Presentasi teknis QGIS & alur kerja geospasial Satu Peta',
+              isPlaceholder: false,
             },
           ],
         },
